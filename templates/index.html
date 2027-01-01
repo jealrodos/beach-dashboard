@@ -721,10 +721,13 @@
 
         try {
 
+            if (!Number.isFinite(Date.parse(value))) return "—";
             return new Date(value)
                 .toLocaleTimeString(
                     "pt-PT",
                     {
+                        timeZone: "Europe/Lisbon",
+                        hourCycle: "h23",
                         hour: "2-digit",
                         minute: "2-digit"
                     }
@@ -901,6 +904,13 @@
     // Display the real value to two decimal places.
     // This does NOT affect best-value comparisons.
     // ==================================================
+
+    function formatTemperature(value) {
+        if (value == null || String(value).trim() === "" || !Number.isFinite(Number(value))) {
+            return "—";
+        }
+        return Number(value).toFixed(1) + " °C";
+    }
 
     function formatValue(value) {
 
@@ -1254,14 +1264,7 @@
                     <td
                         class="air ${airClass}"
                     >
-                        ${
-                            airValue !== undefined &&
-                            airValue !== null
-                                ? `${formatValue(
-                                    airValue
-                                  )}°`
-                                : "—"
-                        }
+                        ${formatTemperature(airValue)}
                     </td>
 
 
@@ -1269,14 +1272,7 @@
                         class="water ${waterClass}"
                         title="${waterTitle}"
                     >
-                        ${
-                            waterValue !== undefined &&
-                            waterValue !== null
-                                ? `${formatValue(
-                                    waterValue
-                                  )}°`
-                                : "—"
-                        }
+                        ${formatTemperature(waterValue)}
                     </td>
 
 
@@ -1355,6 +1351,8 @@
                     .toLocaleTimeString(
                         "pt-PT",
                         {
+                            timeZone: "Europe/Lisbon",
+                            hourCycle: "h23",
                             hour: "2-digit",
                             minute: "2-digit"
                         }
