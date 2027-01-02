@@ -186,7 +186,6 @@
     .beach-table {
         width: 100%;
         border-collapse: collapse;
-        table-layout: fixed;
     }
 
     .beach-table th {
@@ -205,24 +204,12 @@
 
     .beach-table th:first-child {
         text-align: left;
-        width: 29%;
-    }
-
-    .beach-table th:nth-child(2) {
-        width: 12%;
+        width: 1%;
     }
 
     .beach-table th:nth-child(3),
     .beach-table th:nth-child(4) {
-        width: 13%;
-    }
-
-    .beach-table th:nth-child(5) {
         width: 18%;
-    }
-
-    .beach-table th:nth-child(6) {
-        width: 15%;
     }
 
     .beach-table td {
@@ -389,6 +376,12 @@
         .header { gap: 10px; }
         .title { font-size: 20px; }
     }
+    @media (max-width: 350px) {
+        .box:has(.beach-table) { padding-inline: 3px; }
+        .beach-table th { padding-inline: 1px; }
+        .beach-table td, .beach-table .location { font-size: 12px; }
+    }
+
     @media (max-width: 380px) {
         .title { font-size: 18px; }
     }
